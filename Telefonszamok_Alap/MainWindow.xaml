@@ -1,0 +1,55 @@
+﻿<Window x:Class="Telefonszamok_Alap.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Telefonszamok_Alap"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="Telefonkönyv" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid>
+
+        <GroupBox Grid.Column="0" Header="Telefonkönyv" Margin="8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="80"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <WrapPanel Grid.Row="0">
+                    <materialDesign:PackIcon Width="80" Height="80" HorizontalAlignment="Center" Kind="Magnify" VerticalAlignment="Center"/>
+                </WrapPanel>
+                <TextBox Grid.Row="0" Margin="90 0 5 0" Height="35" VerticalContentAlignment="Center" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+                
+                <ToolBarTray Grid.Row="1">
+                    <ToolBar Margin="0" >
+                        <Button ToolTip="Változások mentése" Command="{Binding SaveData}" Content="{materialDesign:PackIcon Kind=ContentSaveAlert}" Width="60" Height="60" />
+                        <Button ToolTip="Kijelölt törlése" Command="{Binding DeleteData}" Content="{materialDesign:PackIcon Kind=DeleteAlert}" Width="60" Height="60" />
+                    </ToolBar>                    
+                </ToolBarTray>
+
+                <DataGrid ItemsSource="{Binding NumberData}" 
+                                      AutoGenerateColumns="False"  
+                                      IsReadOnly="False" 
+                                      SelectedItem="{Binding SelectedNumberData, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      HorizontalGridLinesBrush="#b9dcdf" 
+                                      VerticalGridLinesBrush="#b9dcdf"
+                                      CanUserAddRows="True"
+                                      CanUserDeleteRows="False"
+                                      FontSize="12"
+                                      Grid.Row="2"
+                                      >
+                    <DataGrid.Columns>
+                        <materialDesign:DataGridTextColumn Header="Id" Binding="{Binding Id}" IsReadOnly="True"/>
+                        <materialDesign:DataGridTextColumn Header="Irányítószám" Binding="{Binding IRSZ, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <materialDesign:DataGridTextColumn Header="Helység" Binding="{Binding HelysegNev, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <materialDesign:DataGridTextColumn Header="Vezetéknév" Binding="{Binding Vezeteknev, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <materialDesign:DataGridTextColumn Header="Utónév" Binding="{Binding Utonev, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <materialDesign:DataGridTextColumn Header="Lakcím" Binding="{Binding Lakcim, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <materialDesign:DataGridTextColumn Header="Telefonszám" Binding="{Binding Telefonszam, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
